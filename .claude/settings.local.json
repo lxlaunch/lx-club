@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.thehouseofkoko.com)",
+      "WebFetch(domain:www.maslows.com)",
+      "WebFetch(domain:www.pavilion.club)",
+      "WebFetch(domain:www.sohohouse.com)",
+      "WebFetch(domain:www.lxlaunch.com)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}
