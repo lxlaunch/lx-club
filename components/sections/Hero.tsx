@@ -45,7 +45,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.4 }}
           className="mb-8"
         >
-          <LXLogoMark size={80} color="#b8976a" />
+          <LXLogoMark size={80} color="#B87333" />
         </motion.div>
 
         {/* Club text */}
@@ -67,7 +67,7 @@ export default function Hero() {
         >
           A Sanctuary in the
           <br />
-          <span className="italic text-brass">Heart of Lisbon</span>
+          <span className="italic text-copper">Heart of Lisbon</span>
         </motion.h1>
 
         {/* Subheading */}
@@ -90,13 +90,13 @@ export default function Hero() {
         >
           <a
             href="#membership"
-            className="px-10 py-3.5 text-[13px] font-sans font-medium tracking-wider uppercase bg-brass text-charcoal-900 hover:bg-brass-light transition-all duration-500"
+            className="px-10 py-3.5 text-[13px] font-sans font-medium tracking-wider uppercase bg-copper text-charcoal-900 hover:bg-copper-light transition-all duration-500"
           >
             Become a Founding Member
           </a>
           <a
             href="#vision"
-            className="px-10 py-3.5 text-[13px] font-sans font-medium tracking-wider uppercase border border-ivory/20 text-ivory/70 hover:border-brass/40 hover:text-brass transition-all duration-500"
+            className="px-10 py-3.5 text-[13px] font-sans font-medium tracking-wider uppercase border border-copper/40 text-copper hover:border-copper hover:bg-copper/10 transition-all duration-500"
           >
             Discover More
           </a>

@@ -27,9 +27,14 @@ const config: Config = {
           300: '#d9cdb8',
         },
         brass: {
-          DEFAULT: '#b8976a',
+          DEFAULT: '#B87333',
           light: '#d4b88c',
           dark: '#8a6f4e',
+        },
+        copper: {
+          DEFAULT: '#B87333',
+          light: '#d4915c',
+          dark: '#8a5226',
         },
         stone: {
           DEFAULT: '#9a948a',

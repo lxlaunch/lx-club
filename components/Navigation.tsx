@@ -35,7 +35,7 @@ export default function Navigation({ isScrolled }: NavigationProps) {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
-            <LXLogo size={36} color="#b8976a" />
+            <LXLogo size={36} color="#B87333" />
             <div className="flex flex-col">
               <span className="text-sm font-sans font-medium tracking-[0.3em] text-ivory/90 uppercase">
                 Club

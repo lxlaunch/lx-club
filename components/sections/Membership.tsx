@@ -196,7 +196,7 @@ export default function Membership() {
                     className="text-center py-12"
                   >
                     <div className="w-16 h-16 border border-brass/30 flex items-center justify-center mx-auto mb-6">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8976a" strokeWidth="1.5">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B87333" strokeWidth="1.5">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </div>
@@ -337,7 +337,7 @@ export default function Membership() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full py-4 text-[13px] font-sans font-medium tracking-wider uppercase bg-brass text-charcoal-900 hover:bg-brass-light transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full py-4 text-[13px] font-sans font-medium tracking-wider uppercase bg-copper text-charcoal-900 hover:bg-copper-light transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isLoading ? 'Submitting...' : 'Register as Founding Member'}
                     </button>

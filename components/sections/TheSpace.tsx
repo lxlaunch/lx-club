@@ -86,12 +86,12 @@ export default function TheSpace() {
                 <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
                   <defs>
                     <linearGradient id="archGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#b8976a" stopOpacity="0.15" />
-                      <stop offset="100%" stopColor="#b8976a" stopOpacity="0.02" />
+                      <stop offset="0%" stopColor="#B87333" stopOpacity="0.15" />
+                      <stop offset="100%" stopColor="#B87333" stopOpacity="0.02" />
                     </linearGradient>
                     <radialGradient id="warmLight" cx="50%" cy="30%" r="50%">
-                      <stop offset="0%" stopColor="#b8976a" stopOpacity="0.08" />
-                      <stop offset="100%" stopColor="#b8976a" stopOpacity="0" />
+                      <stop offset="0%" stopColor="#B87333" stopOpacity="0.08" />
+                      <stop offset="100%" stopColor="#B87333" stopOpacity="0" />
                     </radialGradient>
                   </defs>
 
@@ -99,20 +99,20 @@ export default function TheSpace() {
                   <rect width="100%" height="100%" fill="url(#warmLight)" />
 
                   {/* Central arch */}
-                  <path d="M 400 600 L 400 250 Q 400 80 600 60 Q 800 80 800 250 L 800 600" fill="none" stroke="#b8976a" strokeWidth="1" opacity="0.2" />
+                  <path d="M 400 600 L 400 250 Q 400 80 600 60 Q 800 80 800 250 L 800 600" fill="none" stroke="#B87333" strokeWidth="1" opacity="0.2" />
                   <path d="M 400 600 L 400 250 Q 400 80 600 60 Q 800 80 800 250 L 800 600" fill="url(#archGlow)" />
 
                   {/* Side arches */}
-                  <path d="M 100 600 L 100 300 Q 100 180 250 160 Q 400 180 400 300 L 400 600" fill="none" stroke="#b8976a" strokeWidth="0.5" opacity="0.12" />
-                  <path d="M 800 600 L 800 300 Q 800 180 950 160 Q 1100 180 1100 300 L 1100 600" fill="none" stroke="#b8976a" strokeWidth="0.5" opacity="0.12" />
+                  <path d="M 100 600 L 100 300 Q 100 180 250 160 Q 400 180 400 300 L 400 600" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.12" />
+                  <path d="M 800 600 L 800 300 Q 800 180 950 160 Q 1100 180 1100 300 L 1100 600" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.12" />
 
                   {/* Decorative rosette */}
-                  <circle cx="600" cy="160" r="50" fill="none" stroke="#b8976a" strokeWidth="0.5" opacity="0.15" />
-                  <circle cx="600" cy="160" r="35" fill="none" stroke="#b8976a" strokeWidth="0.5" opacity="0.1" />
+                  <circle cx="600" cy="160" r="50" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.15" />
+                  <circle cx="600" cy="160" r="35" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.1" />
 
                   {/* Column details */}
-                  <line x1="400" y1="250" x2="400" y2="600" stroke="#b8976a" strokeWidth="0.5" opacity="0.1" />
-                  <line x1="800" y1="250" x2="800" y2="600" stroke="#b8976a" strokeWidth="0.5" opacity="0.1" />
+                  <line x1="400" y1="250" x2="400" y2="600" stroke="#B87333" strokeWidth="0.5" opacity="0.1" />
+                  <line x1="800" y1="250" x2="800" y2="600" stroke="#B87333" strokeWidth="0.5" opacity="0.1" />
 
                   {/* Floor reflection */}
                   <rect x="0" y="520" width="1200" height="80" fill="url(#archGlow)" opacity="0.3" />

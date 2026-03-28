@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-4">
             <div className="flex items-center gap-3 mb-6">
-              <LXLogo size={32} color="#b8976a" />
+              <LXLogo size={32} color="#B87333" />
               <span className="text-sm font-sans font-medium tracking-[0.3em] text-ivory/60 uppercase">
                 Club
               </span>

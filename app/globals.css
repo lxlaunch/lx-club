@@ -38,7 +38,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b8976a;
+  background: #B87333;
   border-radius: 3px;
 }
 
@@ -67,7 +67,7 @@ select:focus {
 
 /* Text gradient */
 .text-gradient {
-  background: linear-gradient(135deg, #d4b88c, #b8976a, #8a6f4e);
+  background: linear-gradient(135deg, #d4b88c, #B87333, #8a6f4e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -36,7 +36,7 @@ export default function LXLogo({ className = '', color = 'currentColor', size = 
   )
 }
 
-export function LXLogoMark({ className = '', color = '#b8976a', size = 32 }: LXLogoProps) {
+export function LXLogoMark({ className = '', color = '#B87333', size = 32 }: LXLogoProps) {
   return (
     <svg
       viewBox="50 70 200 160"

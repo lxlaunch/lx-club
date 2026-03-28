@@ -6,7 +6,11 @@
       "WebFetch(domain:www.pavilion.club)",
       "WebFetch(domain:www.sohohouse.com)",
       "WebFetch(domain:www.lxlaunch.com)",
-      "mcp__Claude_Preview__preview_start"
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npx next:*)",
+      "Bash(python create_moodboard.py)",
+      "Bash(python3 create_moodboard.py)",
+      "Bash(pip3 install:*)"
     ]
   }
 }
