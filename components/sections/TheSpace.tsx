@@ -83,7 +83,7 @@ export default function TheSpace() {
               {/* Architectural atmosphere render */}
               <div className="absolute inset-0 bg-gradient-to-br from-charcoal-700 via-charcoal-800 to-charcoal-900">
                 {/* Arch shapes */}
-                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Artistic impression of the LX Club interior featuring vaulted arches and warm ambient lighting">
                   <defs>
                     <linearGradient id="archGlow" x1="0%" y1="0%" x2="0%" y2="100%">
                       <stop offset="0%" stopColor="#B87333" stopOpacity="0.15" />
@@ -143,9 +143,9 @@ export default function TheSpace() {
                 transition={{ duration: 0.6, delay: 0.5 + idx * 0.1 }}
                 className="bg-charcoal-800 p-8 md:p-10 lg:p-12 group hover:bg-charcoal-700 transition-colors duration-500"
               >
-                <h4 className="text-xl font-serif text-ivory mb-3">
+                <h3 className="text-xl font-serif text-ivory mb-3">
                   {space.title}
-                </h4>
+                </h3>
                 <p className="text-ivory/50 font-sans font-light text-sm leading-relaxed mb-4">
                   {space.description}
                 </p>

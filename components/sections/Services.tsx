@@ -8,11 +8,20 @@ export default function Services() {
 
   const services = [
     {
-      title: 'Accounting & Tax Advisory',
-      description: 'Certified accounting services tailored for businesses and individuals operating in Portugal. Tax strategy, compliance, payroll processing, and registered address services — all through our trusted partner network.',
+      title: 'Certified Accounting',
+      description: 'Certified accounting for LDA and Unipessoal companies. Bookkeeping, financial statements, payroll, invoicing, Finanças compliance, and registered address — all handled by our accounting team.',
+      tag: 'Available Now',
+      partner: null,
+      note: null,
+      cta: { label: 'Learn more', href: 'https://lx-accounting.com' },
+    },
+    {
+      title: 'Tax Advisory',
+      description: 'Personalised tax strategy to optimise your position in Portugal. IFICI & NHR regime advisory, cross-border tax planning, IRS/IRC optimisation, and international treaty guidance.',
       tag: 'Available Now',
       partner: 'In partnership with Fresh Portugal',
       note: null,
+      cta: null,
     },
     {
       title: 'Expat Concierge',
@@ -20,6 +29,7 @@ export default function Services() {
       tag: 'Members Only',
       partner: null,
       note: 'This will become a premium add-on for future members. Founding members receive it as a core benefit.',
+      cta: null,
     },
     {
       title: 'Medical Concierge',
@@ -27,6 +37,7 @@ export default function Services() {
       tag: 'Partner Network',
       partner: 'In partnership with Serenity Portugal',
       note: null,
+      cta: null,
     },
     {
       title: 'Residency Advisory',
@@ -34,6 +45,7 @@ export default function Services() {
       tag: 'Concierge Service',
       partner: null,
       note: null,
+      cta: null,
     },
     {
       title: 'Financial & Wealth Advisory',
@@ -41,6 +53,7 @@ export default function Services() {
       tag: 'Partner Network',
       partner: 'In partnership with Green Ocean',
       note: null,
+      cta: null,
     },
     {
       title: 'Real Estate Introductions',
@@ -48,6 +61,7 @@ export default function Services() {
       tag: 'Concierge Service',
       partner: null,
       note: null,
+      cta: null,
     },
   ]
 
@@ -127,12 +141,22 @@ export default function Services() {
                     )}
                   </div>
 
-                  {/* Partner */}
-                  <div className="md:col-span-2 md:text-right">
+                  {/* Partner / CTA */}
+                  <div className="md:col-span-2 md:text-right flex md:flex-col md:items-end gap-3">
                     {service.partner && (
                       <span className="text-[11px] font-sans text-ivory/25 leading-snug block">
                         {service.partner}
                       </span>
+                    )}
+                    {service.cta && (
+                      <a
+                        href={service.cta.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium tracking-[0.15em] text-brass/70 uppercase border border-brass/25 px-3 py-1.5 hover:text-brass hover:border-brass/50 transition-colors duration-300"
+                      >
+                        {service.cta.label} &rarr;
+                      </a>
                     )}
                   </div>
                 </div>

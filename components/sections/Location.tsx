@@ -62,6 +62,7 @@ export default function Location() {
             {/* Map */}
             <div className="lg:col-span-2 relative h-[400px] lg:h-[500px] bg-charcoal-800">
               <iframe
+                title="LX Club location map — central Lisbon near Saldanha metro station"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1554.5!2d-9.1435!3d38.7168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19347d8a50f4f5%3A0x0!2sLisbon%2C+Portugal!5e0!3m2!1sen!2spt!4v1"
                 width="100%"
                 height="100%"
