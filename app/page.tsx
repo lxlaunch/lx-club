@@ -5,8 +5,8 @@ import Navigation from '@/components/Navigation'
 import Hero from '@/components/sections/Hero'
 import Vision from '@/components/sections/Vision'
 import TheSpace from '@/components/sections/TheSpace'
+import Experiences from '@/components/sections/Experiences'
 import Services from '@/components/sections/Services'
-import Concierge from '@/components/sections/Concierge'
 import Membership from '@/components/sections/Membership'
 import Location from '@/components/sections/Location'
 import Footer from '@/components/Footer'
@@ -24,13 +24,13 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-charcoal-900">
       <Navigation isScrolled={isScrolled} />
       <Hero />
       <Vision />
       <TheSpace />
+      <Experiences />
       <Services />
-      <Concierge />
       <Membership />
       <Location />
       <Footer />

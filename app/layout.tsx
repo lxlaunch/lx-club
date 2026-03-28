@@ -1,22 +1,32 @@
 import type { Metadata } from 'next'
-import { Crimson_Text, Poppins } from 'next/font/google'
+import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 
-const serif = Crimson_Text({
+const serif = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-serif'
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-serif',
+  display: 'swap',
 })
 
-const sans = Poppins({
+const sans = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-sans'
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-sans',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'LX Club - Premium Members Club in Lisbon',
-  description: 'An exclusive members club in the heart of Lisbon. Discover a haven of sophistication, networking, and bespoke services for discerning minds.',
+  title: 'LX Club — Private Members Club in Lisbon',
+  description: 'An exclusive private members club in the heart of Lisbon. A sanctuary of refined living, curated experiences, and meaningful connections. Opening Autumn 2026.',
+  keywords: ['members club', 'Lisbon', 'private club', 'expat', 'networking', 'Portugal'],
+  openGraph: {
+    title: 'LX Club — Private Members Club in Lisbon',
+    description: 'A sanctuary of refined living in the heart of Lisbon. Opening Autumn 2026.',
+    url: 'https://lx-club.com',
+    siteName: 'LX Club',
+    type: 'website',
+  },
 }
 
 export default function RootLayout({
@@ -26,7 +36,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body className="bg-black text-cream antialiased">
+      <body className="bg-charcoal-900 text-ivory antialiased">
+        <div className="noise-overlay" />
         {children}
       </body>
     </html>

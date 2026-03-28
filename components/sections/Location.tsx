@@ -2,168 +2,138 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 
 export default function Location() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.3,
-  })
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
-  }
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 })
 
   return (
-    <section id="location" className="relative py-32 bg-gradient-to-b from-black to-black/95 border-t border-gold/10 overflow-hidden">
-      {/* Background */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-gold/4 rounded-full blur-3xl -mt-40" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+    <section id="location" className="relative py-24 md:py-32 lg:py-40 bg-atmosphere-warm overflow-hidden">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="space-y-16"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.8 }}
         >
           {/* Header */}
-          <motion.div variants={itemVariants}>
-            <span className="text-gold text-sm font-sans font-600 tracking-widest uppercase">
-              Visit Us
-            </span>
-            <h2 className="text-5xl md:text-7xl font-serif font-bold text-cream mt-4 max-w-4xl leading-tight">
-              The Heart of Lisbon
-            </h2>
-            <p className="text-xl text-cream/70 mt-6 max-w-2xl font-light">
-              Located in a beautifully restored historic church in central Lisbon, our sanctuary welcomes you to discover something extraordinary.
-            </p>
-          </motion.div>
+          <div className="grid lg:grid-cols-2 gap-8 mb-16 md:mb-20">
+            <div>
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
+              >
+                Location
+              </motion.span>
 
-          {/* Two column: Info + Map */}
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+              >
+                The Heart
+                <br />
+                <span className="italic text-brass/80">of Lisbon</span>
+              </motion.h2>
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="text-lg text-ivory/50 font-sans font-light leading-relaxed lg:pt-16"
+            >
+              A landmark building in the heart of central Lisbon, currently undergoing
+              significant renovation to become something truly distinctive. Easily
+              accessible from all major business and residential districts — less than
+              five minutes from Saldanha metro station.
+            </motion.p>
+          </div>
+
+          {/* Map + Info */}
           <motion.div
-            variants={containerVariants}
-            className="grid md:grid-cols-2 gap-12 items-start"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid lg:grid-cols-3 gap-px bg-brass/10"
           >
-            {/* Contact & Info */}
-            <motion.div
-              variants={itemVariants}
-              className="space-y-8"
-            >
-              <div className="bg-gradient-to-br from-gold/5 to-transparent border border-gold/20 p-8 space-y-8">
-                {/* Address */}
-                <div className="flex gap-6">
-                  <MapPin className="w-6 h-6 text-gold flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-serif font-bold text-cream mb-2">Address</h4>
-                    <p className="text-cream/70 font-light">
-                      Historical Church Building<br />
-                      Lisbon, Portugal
-                    </p>
-                    <a
-                      href="https://maps.app.goo.gl/9ra31hhecNNfhK8d7"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gold text-sm font-sans font-600 mt-3 inline-block hover:text-gold/80 transition-colors"
-                    >
-                      View on Map →
-                    </a>
-                  </div>
-                </div>
-
-                {/* Phone */}
-                <div className="flex gap-6 border-t border-gold/10 pt-8">
-                  <Phone className="w-6 h-6 text-gold flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-serif font-bold text-cream mb-2">Phone</h4>
-                    <p className="text-cream/70 font-light">
-                      <a href="tel:+351" className="hover:text-gold transition-colors">
-                        +351 (Coming Soon)
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div className="flex gap-6 border-t border-gold/10 pt-8">
-                  <Mail className="w-6 h-6 text-gold flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-serif font-bold text-cream mb-2">Email</h4>
-                    <p className="text-cream/70 font-light">
-                      <a href="mailto:hello@lx-club.com" className="hover:text-gold transition-colors">
-                        hello@lx-club.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                {/* Hours */}
-                <div className="flex gap-6 border-t border-gold/10 pt-8">
-                  <Clock className="w-6 h-6 text-gold flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-serif font-bold text-cream mb-2">Hours</h4>
-                    <p className="text-cream/70 font-light">
-                      24/7 Access for Members<br />
-                      <span className="text-gold text-sm mt-2 inline-block">
-                        Coming Summer 2026
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Additional info */}
-              <div className="text-cream/70 font-light space-y-4">
-                <p>
-                  Our historic location in the heart of Lisbon makes LX Club easily accessible from all major business and residential districts. The former church's commanding presence and soaring architecture create an unparalleled atmosphere for meaningful connection.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Map Section */}
-            <motion.div
-              variants={itemVariants}
-              className="relative h-96 md:h-full min-h-96 rounded-none overflow-hidden border border-gold/20"
-            >
-              {/* Embedded Map */}
+            {/* Map */}
+            <div className="lg:col-span-2 relative h-[400px] lg:h-[500px] bg-charcoal-800">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3109.0419524186436!2d-9.142865!3d38.713836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19349c3c3c3c3c3%3A0x1234567890abcdef!2sLisbon%2C%20Portugal!5e0!3m2!1sen!2spt!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1554.5!2d-9.1435!3d38.7168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19347d8a50f4f5%3A0x0!2sLisbon%2C+Portugal!5e0!3m2!1sen!2spt!4v1"
                 width="100%"
                 height="100%"
-                style={{ border: 0 }}
+                style={{ border: 0, filter: 'grayscale(1) contrast(1.1) brightness(0.7)' }}
                 allowFullScreen={true}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0"
               />
-              <div className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                <div className="text-center z-10">
-                  <MapPin className="w-12 h-12 text-gold mx-auto mb-4" />
-                  <p className="text-cream font-serif font-bold text-xl">
-                    Historic Church, Central Lisbon
+              {/* Map overlay with pin */}
+              <div className="absolute inset-0 bg-charcoal-900/30 pointer-events-none" />
+              <a
+                href="https://maps.app.goo.gl/9ra31hhecNNfhK8d7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute bottom-6 left-6 z-10 px-5 py-2.5 bg-charcoal-900/80 backdrop-blur-sm border border-brass/20 text-brass text-[12px] font-sans tracking-wider uppercase hover:bg-charcoal-900 transition-colors"
+              >
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+
+            {/* Contact info */}
+            <div className="bg-charcoal-800 p-8 md:p-10 lg:p-12 flex flex-col justify-between">
+              <div className="space-y-8">
+                {/* Address */}
+                <div>
+                  <p className="text-[11px] font-sans font-medium tracking-[0.2em] text-brass/50 uppercase mb-3">
+                    Address
                   </p>
-                  <p className="text-cream/70 text-sm font-light mt-2">
-                    Beautifully restored sanctuary
+                  <p className="text-ivory/60 font-sans font-light text-sm leading-relaxed">
+                    Lisbon 1050-053
+                    <br />
+                    Portugal
+                    <br />
+                    <span className="text-ivory/35">&lt;5 min walk to Saldanha</span>
+                  </p>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <p className="text-[11px] font-sans font-medium tracking-[0.2em] text-brass/50 uppercase mb-3">
+                    Email
+                  </p>
+                  <a
+                    href="mailto:hello@lx-club.com"
+                    className="text-ivory/60 font-sans font-light text-sm hover:text-brass transition-colors"
+                  >
+                    hello@lx-club.com
+                  </a>
+                </div>
+
+                {/* Hours */}
+                <div>
+                  <p className="text-[11px] font-sans font-medium tracking-[0.2em] text-brass/50 uppercase mb-3">
+                    Member Access
+                  </p>
+                  <p className="text-ivory/60 font-sans font-light text-sm">
+                    7 days a week
                   </p>
                 </div>
               </div>
-            </motion.div>
+
+              {/* Opening */}
+              <div className="mt-12 pt-8 border-t border-brass/10">
+                <p className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass/40 uppercase">
+                  Opening
+                </p>
+                <p className="text-xl font-serif text-ivory/70 mt-2">
+                  Autumn 2026
+                </p>
+              </div>
+            </div>
           </motion.div>
         </motion.div>
       </div>

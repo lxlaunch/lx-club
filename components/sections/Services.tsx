@@ -2,125 +2,162 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Wifi, Wine, Users, Book, Clock, FileText } from 'lucide-react'
 
 export default function Services() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.3,
-  })
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
-  }
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 })
 
   const services = [
     {
-      icon: Wine,
-      title: 'Curated Bar & Lounge',
-      description: 'Craft cocktails, rare spirits, and an expertly curated selection of wines. Daily programming with sommelier events.',
-      color: 'from-gold/20 to-gold/5',
+      title: 'Accounting & Tax Advisory',
+      description: 'Certified accounting services tailored for businesses and individuals operating in Portugal. Tax strategy, compliance, payroll processing, and registered address services — all through our trusted partner network.',
+      tag: 'Available Now',
+      partner: 'In partnership with Fresh Portugal',
+      note: null,
     },
     {
-      icon: Users,
-      title: 'Networking Events',
-      description: 'Exclusive member gatherings, thought leadership forums, and curated social experiences throughout the year.',
-      color: 'from-copper/20 to-copper/5',
+      title: 'Expat Concierge',
+      description: 'Your dedicated point of contact for life in Portugal — 7 days a week, in person at the club or through our app. Translation support, managing local services, navigating bureaucracy, planning your life here with someone who knows the ropes. Free invites to our monthly member events included. We handle the friction so you can focus on what brought you to Lisbon.',
+      tag: 'Members Only',
+      partner: null,
+      note: 'This will become a premium add-on for future members. Founding members receive it as a core benefit.',
     },
     {
-      icon: Wifi,
-      title: 'Bookable Workspaces',
-      description: 'Private conference rooms, phone booths, and collaboration spaces. Reserve instantly via the LX Club app.',
-      color: 'from-gold/20 to-gold/5',
+      title: 'Medical Concierge',
+      description: 'Priority access to premium healthcare providers and wellness programmes. Personalised medical coordination, specialist referrals, and health management for you and your family.',
+      tag: 'Partner Network',
+      partner: 'In partnership with Serenity Portugal',
+      note: null,
     },
     {
-      icon: Clock,
-      title: '24/7 Access',
-      description: 'Your sanctuary awaits whenever inspiration strikes. Member access available round the clock.',
-      color: 'from-copper/20 to-copper/5',
+      title: 'Residency Advisory',
+      description: 'Comprehensive support for relocating to Portugal — visa and immigration guidance, NHR tax regime advisory, family relocation, international school placement, and cultural orientation.',
+      tag: 'Concierge Service',
+      partner: null,
+      note: null,
     },
     {
-      icon: Book,
-      title: 'Library & Learning',
-      description: 'Curated collection of rare books, journals, and digital resources. Regular workshops and guest speaker series.',
-      color: 'from-gold/20 to-gold/5',
+      title: 'Financial & Wealth Advisory',
+      description: 'Access to trusted financial planners and investment advisors. Portfolio management, wealth structuring, and strategic financial planning for globally-mobile individuals.',
+      tag: 'Partner Network',
+      partner: 'In partnership with Green Ocean',
+      note: null,
     },
     {
-      icon: FileText,
-      title: 'Administrative Support',
-      description: 'Concierge-level support for correspondence, document management, and member services.',
-      color: 'from-copper/20 to-copper/5',
+      title: 'Real Estate Introductions',
+      description: 'Vetted property partners for purchasing, renting, or investing in Portuguese real estate. From city apartments to coastal retreats, we connect you with the right opportunities.',
+      tag: 'Concierge Service',
+      partner: null,
+      note: null,
     },
   ]
 
   return (
-    <section id="services" className="relative py-32 bg-black border-t border-gold/10 overflow-hidden">
-      {/* Background */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -ml-40 -mt-40" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-copper/3 rounded-full blur-3xl -mr-40 -mb-40" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+    <section id="services" className="relative py-24 md:py-32 lg:py-40 bg-atmosphere-warm overflow-hidden">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="space-y-16"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.8 }}
         >
           {/* Header */}
-          <motion.div variants={itemVariants}>
-            <span className="text-gold text-sm font-sans font-600 tracking-widest uppercase">
-              Member Experiences
-            </span>
-            <h2 className="text-5xl md:text-7xl font-serif font-bold text-cream mt-4 max-w-4xl leading-tight">
-              Services & Amenities
-            </h2>
-            <p className="text-xl text-cream/70 mt-6 max-w-2xl font-light">
-              From intellectual stimulation to sensory delight, every corner of LX Club is designed to elevate your lifestyle.
-            </p>
-          </motion.div>
+          <div className="max-w-3xl mb-16 md:mb-20">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
+            >
+              Member Services
+            </motion.span>
 
-          {/* Services Grid */}
-          <motion.div
-            variants={containerVariants}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {services.map((service, idx) => {
-              const IconComponent = service.icon
-              return (
-                <motion.div
-                  key={idx}
-                  variants={itemVariants}
-                  className={`group bg-gradient-to-br ${service.color} border border-gold/20 p-8 hover:border-gold/50 transition-all duration-300 hover:shadow-lg hover:shadow-gold/10`}
-                >
-                  <div className="mb-6">
-                    <IconComponent className="w-10 h-10 text-gold group-hover:text-gold transition-colors" />
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+            >
+              Beyond the Club,
+              <br />
+              <span className="italic text-brass/80">At Your Service</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="text-lg text-ivory/50 font-sans font-light leading-relaxed mt-6"
+            >
+              For the globally-minded professional making Lisbon home, we&apos;ve curated
+              partnerships with the finest service providers. From accounting to wellness,
+              we handle the complexities so you can focus on what matters.
+            </motion.p>
+          </div>
+
+          {/* Services list — editorial style */}
+          <div className="space-y-0">
+            {services.map((service, idx) => (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.3 + idx * 0.08 }}
+                className="group border-t border-brass/10 py-8 md:py-10 hover:bg-charcoal-700/30 transition-colors duration-500 px-0 md:px-6 cursor-default"
+              >
+                <div className="grid md:grid-cols-12 gap-4 md:gap-8 items-start">
+                  {/* Title + tag */}
+                  <div className="md:col-span-4">
+                    <h3 className="text-xl font-serif text-ivory group-hover:text-brass transition-colors duration-500">
+                      {service.title}
+                    </h3>
+                    <span className="inline-block mt-2 text-[10px] font-sans font-medium tracking-[0.2em] text-brass/50 uppercase border border-brass/20 px-3 py-1">
+                      {service.tag}
+                    </span>
                   </div>
-                  <h3 className="text-xl font-serif font-bold text-cream mb-4">
-                    {service.title}
-                  </h3>
-                  <p className="text-cream/70 font-light leading-relaxed">
-                    {service.description}
-                  </p>
-                </motion.div>
-              )
-            })}
+
+                  {/* Description */}
+                  <div className="md:col-span-6">
+                    <p className="text-ivory/40 font-sans font-light text-sm leading-relaxed">
+                      {service.description}
+                    </p>
+                    {service.note && (
+                      <p className="mt-3 text-[11px] font-sans text-brass/40 italic leading-relaxed border-l border-brass/20 pl-3">
+                        {service.note}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Partner */}
+                  <div className="md:col-span-2 md:text-right">
+                    {service.partner && (
+                      <span className="text-[11px] font-sans text-ivory/25 leading-snug block">
+                        {service.partner}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+            {/* Bottom border */}
+            <div className="border-t border-brass/10" />
+          </div>
+
+          {/* Enquiry note */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="mt-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
+          >
+            <p className="text-ivory/30 font-sans font-light text-sm">
+              All services are available exclusively to LX Club members. Interested in learning more?
+            </p>
+            <a
+              href="#membership"
+              className="text-brass text-sm font-sans font-medium tracking-wider hover:text-brass-light transition-colors shrink-0"
+            >
+              Register your interest &rarr;
+            </a>
           </motion.div>
         </motion.div>
       </div>

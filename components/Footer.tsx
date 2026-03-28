@@ -1,148 +1,119 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import Link from 'next/link'
+import LXLogo from './LXLogo'
 
 export default function Footer() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 10 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  }
-
   return (
-    <footer className="relative bg-black border-t border-gold/10 overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-gold/3 rounded-full blur-3xl -mt-40" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        {/* Main footer content */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="py-16 grid md:grid-cols-4 gap-12"
-        >
+    <footer className="bg-charcoal-900 border-t border-brass/10">
+      {/* Main footer */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-20">
+        <div className="grid md:grid-cols-12 gap-12">
           {/* Brand */}
-          <motion.div variants={itemVariants} className="md:col-span-1 space-y-4">
-            <div className="w-12 h-12 border border-gold flex items-center justify-center">
-              <span className="text-2xl font-serif font-bold text-gold">LX</span>
+          <div className="md:col-span-4">
+            <div className="flex items-center gap-3 mb-6">
+              <LXLogo size={32} color="#b8976a" />
+              <span className="text-sm font-sans font-medium tracking-[0.3em] text-ivory/60 uppercase">
+                Club
+              </span>
             </div>
-            <p className="text-cream/60 text-sm font-light">
-              Premium members club in the heart of Lisbon.
+            <p className="text-ivory/30 font-sans font-light text-sm leading-relaxed max-w-xs">
+              A private members club in the heart of Lisbon.
+              Where meaningful connections flourish.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Quick Links */}
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h4 className="font-serif font-bold text-cream text-sm">Quick Links</h4>
-            <ul className="space-y-2">
+          {/* Links */}
+          <div className="md:col-span-2">
+            <h4 className="text-[11px] font-sans font-medium tracking-[0.2em] text-ivory/40 uppercase mb-5">
+              Explore
+            </h4>
+            <nav className="space-y-3">
               {[
-                { id: 'vision', label: 'The Vision', href: '#vision' },
-                { id: 'space', label: 'The Space', href: '#space' },
-                { id: 'services', label: 'Services', href: '#services' },
-                { id: 'membership', label: 'Membership', href: '#membership' },
+                { label: 'The Vision', href: '#vision' },
+                { label: 'The Space', href: '#space' },
+                { label: 'Experiences', href: '#experiences' },
+                { label: 'Services', href: '#services' },
               ].map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    className="text-cream/70 hover:text-gold transition-colors text-sm font-light"
-                  >
-                    {link.label}
-                  </a>
-                </li>
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="block text-ivory/30 font-sans font-light text-sm hover:text-brass transition-colors"
+                >
+                  {link.label}
+                </a>
               ))}
-            </ul>
-          </motion.div>
+            </nav>
+          </div>
 
-          {/* Services */}
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h4 className="font-serif font-bold text-cream text-sm">Services</h4>
-            <ul className="space-y-2">
+          {/* Membership */}
+          <div className="md:col-span-2">
+            <h4 className="text-[11px] font-sans font-medium tracking-[0.2em] text-ivory/40 uppercase mb-5">
+              Membership
+            </h4>
+            <nav className="space-y-3">
               {[
-                { id: 'accounting', label: 'Accounting & Tax', href: '/accounting' },
-                { id: 'medical', label: 'Medical Concierge', href: '/medical' },
-                { id: 'concierge', label: 'Concierge', href: '#' },
-                { id: 'events', label: 'Events', href: '#' },
+                { label: 'Founding Members', href: '#membership' },
+                { label: 'Location', href: '#location' },
               ].map((link) => (
-                <li key={link.id}>
-                  <a
-                    href={link.href}
-                    className="text-cream/70 hover:text-gold transition-colors text-sm font-light"
-                  >
-                    {link.label}
-                  </a>
-                </li>
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="block text-ivory/30 font-sans font-light text-sm hover:text-brass transition-colors"
+                >
+                  {link.label}
+                </a>
               ))}
-            </ul>
-          </motion.div>
+            </nav>
+          </div>
 
           {/* Contact */}
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h4 className="font-serif font-bold text-cream text-sm">Contact</h4>
-            <ul className="space-y-2 text-sm text-cream/70 font-light">
-              <li>
-                <a href="mailto:hello@lx-club.com" className="hover:text-gold transition-colors">
-                  hello@lx-club.com
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gold transition-colors">
-                  +351 (Coming Soon)
-                </a>
-              </li>
-              <li className="text-gold font-sans font-600 text-xs pt-4">
-                OPENING SUMMER 2026
-              </li>
-            </ul>
-          </motion.div>
-        </motion.div>
+          <div className="md:col-span-4">
+            <h4 className="text-[11px] font-sans font-medium tracking-[0.2em] text-ivory/40 uppercase mb-5">
+              Get in Touch
+            </h4>
+            <div className="space-y-3">
+              <a
+                href="mailto:hello@lx-club.com"
+                className="block text-ivory/30 font-sans font-light text-sm hover:text-brass transition-colors"
+              >
+                hello@lx-club.com
+              </a>
+              <p className="text-ivory/20 font-sans font-light text-sm">
+                Central Lisbon, Portugal
+              </p>
+            </div>
 
-        {/* Divider */}
-        <motion.div
-          variants={itemVariants}
-          className="border-t border-gold/10"
-        />
+            {/* CTA */}
+            <div className="mt-8">
+              <p className="text-ivory/30 font-sans font-light text-xs mb-3">
+                Stay informed about our progress
+              </p>
+              <a
+                href="#membership"
+                className="inline-block text-brass text-xs font-sans font-medium tracking-wider hover:text-brass-light transition-colors"
+              >
+                Register your interest &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        {/* Bottom footer */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="py-12 flex flex-col md:flex-row items-center justify-between gap-8"
-        >
-          <motion.p variants={itemVariants} className="text-cream/60 text-sm font-light text-center md:text-left">
-            © 2026 LX Club. All rights reserved. A project of LX Launch.
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex items-center gap-8"
-          >
-            <a href="#" className="text-cream/60 hover:text-gold transition-colors text-sm">
+      {/* Bottom bar */}
+      <div className="border-t border-brass/5">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-ivory/15 font-sans font-light text-xs">
+            &copy; {new Date().getFullYear()} LX Club. All rights reserved. A project by LX Launch.
+          </p>
+          <div className="flex gap-6">
+            <a href="#" className="text-ivory/15 font-sans font-light text-xs hover:text-ivory/30 transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-cream/60 hover:text-gold transition-colors text-sm">
-              Terms of Service
+            <a href="#" className="text-ivory/15 font-sans font-light text-xs hover:text-ivory/30 transition-colors">
+              Terms
             </a>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </footer>
   )

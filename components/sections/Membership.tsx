@@ -3,326 +3,352 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { useState } from 'react'
-import { CheckCircle, Star } from 'lucide-react'
 
 export default function Membership() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.3,
-  })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
 
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
     phone: '',
-    profession: '',
-    city: '',
-    membershipType: 'founding',
-    message: '',
+    linkedinCompany: '',
+    hearAboutUs: '',
+    aboutYourself: '',
   })
 
   const [submitted, setSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value,
-    }))
+    setFormData(prev => ({ ...prev, [name]: value }))
   }
+
+  const GOOGLE_FORM_URL =
+    'https://docs.google.com/forms/d/e/1FAIpQLSdsaDtDTk1hCvKM1zFId9DQFzz7CWBi7qKHum3Km-uGjd46ew/formResponse'
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setError('')
 
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const body = new URLSearchParams({
+        'entry.1922272491': formData.fullName,
+        'entry.2125826532': formData.email,
+        'entry.77207636': formData.phone,
+        'entry.91786745': formData.linkedinCompany,
+        'entry.2076854839': formData.hearAboutUs,
+        'entry.243293398': formData.aboutYourself,
+      })
+
+      // Google Forms doesn't support CORS, so we use no-cors mode.
+      // The request succeeds but we can't read the response — that's expected.
+      await fetch(GOOGLE_FORM_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      })
+
       setSubmitted(true)
-      setIsLoading(false)
       setFormData({
         fullName: '',
         email: '',
         phone: '',
-        profession: '',
-        city: '',
-        membershipType: 'founding',
-        message: '',
+        linkedinCompany: '',
+        hearAboutUs: '',
+        aboutYourself: '',
       })
-    }, 1500)
-  }
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
+    } catch {
+      setError('Something went wrong. Please try again or email us at hello@lx-club.com')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   const benefits = [
-    'Unlimited club access',
-    'Lifetime founding rate',
-    'Priority event access',
-    'Exclusive concierge services',
+    'Lifetime founding rate — locked at €2,000/year',
     'Bespoke founding member card',
-    'Guest privileges (4 per month)',
+    'Unlimited club access from day one',
+    'Priority booking for meeting rooms & events',
+    'Exclusive founding member events',
+    'Guest privileges — 4 guests per month',
+    'Full access to concierge services',
+    'Early access to new features & spaces',
   ]
 
-  return (
-    <section id="membership" className="relative py-32 bg-black border-t border-gold/10 overflow-hidden">
-      {/* Background */}
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-gold/5 rounded-full blur-3xl -mt-40" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-copper/3 rounded-full blur-3xl -mb-40 -mr-40" />
+  const inputClasses = 'w-full bg-transparent border-b border-ivory/15 text-ivory px-0 py-3 font-sans font-light text-sm focus:border-brass transition-colors duration-300 placeholder:text-ivory/20'
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
+  return (
+    <section id="membership" className="relative py-24 md:py-32 lg:py-40 bg-charcoal-900 overflow-hidden">
+      <div className="divider max-w-7xl mx-auto mb-24 md:mb-32" />
+
+      {/* Atmospheric background */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brass/[0.02] rounded-full blur-[150px]" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          className="space-y-16"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.8 }}
         >
           {/* Header */}
-          <motion.div variants={itemVariants}>
-            <span className="text-gold text-sm font-sans font-600 tracking-widest uppercase">
-              Exclusive Opportunity
-            </span>
-            <h2 className="text-5xl md:text-7xl font-serif font-bold text-cream mt-4 max-w-4xl leading-tight">
+          <div className="max-w-3xl mb-16 md:mb-20">
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
+            >
               Founding Membership
-            </h2>
-            <p className="text-xl text-cream/70 mt-6 max-w-3xl font-light">
-              Be among the first to join an elite circle. Founding members lock in a lifetime rate of €2,000/year—a 50% discount from our standard membership of €4,000/year. This exclusive rate is available only to early believers who commit before our summer 2026 launch.
-            </p>
-          </motion.div>
+            </motion.span>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+            >
+              Be Among
+              <br />
+              <span className="italic text-brass/80">The First</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="text-lg text-ivory/50 font-sans font-light leading-relaxed mt-6"
+            >
+              Founding members who commit before our Autumn 2026 opening receive an
+              exclusive lifetime rate — 50% off our standard membership. This rate
+              is locked for life and will never increase.
+            </motion.p>
+          </div>
 
           {/* Two column: Benefits + Form */}
           <motion.div
-            variants={containerVariants}
-            className="grid md:grid-cols-5 gap-12"
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid lg:grid-cols-5 gap-12 lg:gap-16"
           >
-            {/* Benefits */}
-            <motion.div
-              variants={itemVariants}
-              className="md:col-span-2 space-y-8"
-            >
-              <div>
-                <h3 className="text-2xl font-serif font-bold text-cream mb-8 flex items-center gap-3">
-                  <Star className="w-6 h-6 text-gold" />
-                  Founding Member Benefits
-                </h3>
-              </div>
-
-              <div className="space-y-4">
-                {benefits.map((benefit, idx) => (
-                  <motion.div
-                    key={idx}
-                    variants={itemVariants}
-                    className="flex items-start gap-4"
-                  >
-                    <CheckCircle className="w-5 h-5 text-gold flex-shrink-0 mt-1" />
-                    <span className="text-cream/80 font-light">
-                      {benefit}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Pricing highlight */}
-              <motion.div
-                variants={itemVariants}
-                className="border-t border-gold/20 pt-8 mt-8"
-              >
-                <p className="text-sm text-cream/70 font-light mb-4">
-                  FOUNDING MEMBER RATE
+            {/* Left: Benefits */}
+            <div className="lg:col-span-2 space-y-10">
+              {/* Pricing */}
+              <div className="border border-brass/15 p-8 md:p-10">
+                <p className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass/50 uppercase mb-4">
+                  Founding Member Rate
                 </p>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-serif font-bold text-gold">
-                    €2,000
+                <div className="flex items-baseline gap-3">
+                  <span className="text-4xl md:text-5xl font-serif text-brass">
+                    &euro;2,000
                   </span>
-                  <span className="text-cream/70 line-through">€4,000</span>
+                  <span className="text-ivory/30 font-sans font-light line-through">
+                    &euro;4,000
+                  </span>
                 </div>
-                <p className="text-cream/60 text-sm mt-4 font-light">
+                <p className="text-ivory/30 text-sm font-sans font-light mt-2">
                   Per year, locked for life
                 </p>
-              </motion.div>
-            </motion.div>
+              </div>
 
-            {/* Registration Form */}
-            <motion.div
-              variants={itemVariants}
-              className="md:col-span-3 bg-gradient-to-br from-gold/5 to-transparent border border-gold/20 p-8 lg:p-10"
-            >
-              {submitted && !isLoading ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-12"
-                >
-                  <div className="w-16 h-16 rounded-full bg-gold/20 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="w-8 h-8 text-gold" />
-                  </div>
-                  <h4 className="text-2xl font-serif font-bold text-cream mb-3">
-                    Application Received
-                  </h4>
-                  <p className="text-cream/70 font-light mb-6">
-                    Thank you for your interest in LX Club. We'll review your application and contact you shortly with next steps.
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-gold font-sans font-600 text-sm hover:text-gold/80 transition-colors"
+              {/* Benefits list */}
+              <div>
+                <h3 className="text-sm font-sans font-medium tracking-wider text-ivory/50 uppercase mb-6">
+                  What You Receive
+                </h3>
+                <div className="space-y-4">
+                  {benefits.map((benefit, idx) => (
+                    <div key={idx} className="flex items-start gap-3">
+                      <span className="text-brass/40 mt-1.5 flex-shrink-0">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path d="M2 6h8M6 2v8" stroke="currentColor" strokeWidth="1" />
+                        </svg>
+                      </span>
+                      <span className="text-ivory/40 font-sans font-light text-sm">
+                        {benefit}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Standard membership note */}
+              <div className="border-t border-brass/10 pt-6">
+                <p className="text-ivory/25 font-sans font-light text-xs leading-relaxed">
+                  Standard membership from Autumn 2026 will be &euro;4,000 per year.
+                  Founding member pricing is available for a limited time only.
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Registration Form */}
+            <div className="lg:col-span-3">
+              <div className="border border-brass/15 p-8 md:p-10 lg:p-12">
+                {submitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center py-12"
                   >
-                    Submit Another Application
-                  </button>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <h3 className="text-2xl font-serif font-bold text-cream mb-8">
-                    Reserve Your Membership
-                  </h3>
-
-                  {/* Name */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors"
-                      placeholder="Your name"
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors"
-                      placeholder="your@email.com"
-                    />
-                  </div>
-
-                  {/* Phone */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors"
-                      placeholder="+351 ..."
-                    />
-                  </div>
-
-                  {/* Profession */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Profession / Industry
-                    </label>
-                    <input
-                      type="text"
-                      name="profession"
-                      value={formData.profession}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors"
-                      placeholder="e.g., Entrepreneur, Executive"
-                    />
-                  </div>
-
-                  {/* City */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Current City
-                    </label>
-                    <input
-                      type="text"
-                      name="city"
-                      value={formData.city}
-                      onChange={handleChange}
-                      required
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors"
-                      placeholder="Lisbon"
-                    />
-                  </div>
-
-                  {/* Membership Type */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Interest
-                    </label>
-                    <select
-                      name="membershipType"
-                      value={formData.membershipType}
-                      onChange={handleChange}
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors"
+                    <div className="w-16 h-16 border border-brass/30 flex items-center justify-center mx-auto mb-6">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8976a" strokeWidth="1.5">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </div>
+                    <h4 className="text-2xl font-serif text-ivory mb-3">
+                      Registration Received
+                    </h4>
+                    <p className="text-ivory/40 font-sans font-light text-sm mb-2">
+                      Thank you for your interest in LX Club.
+                    </p>
+                    <p className="text-ivory/40 font-sans font-light text-sm mb-8">
+                      Erika will be in touch personally to tell you more and answer any questions.
+                    </p>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="text-brass text-sm font-sans font-medium tracking-wider hover:text-brass-light transition-colors"
                     >
-                      <option value="founding">Founding Member (€2,000/year)</option>
-                      <option value="standard">Standard Member (€4,000/year)</option>
-                      <option value="corporate">Corporate Membership</option>
-                      <option value="inquire">Just Inquiring</option>
-                    </select>
-                  </div>
+                      Submit another registration
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-8">
+                    <div>
+                      <h3 className="text-xl font-serif text-ivory mb-2">
+                        Register Your Interest
+                      </h3>
+                      <p className="text-ivory/30 font-sans font-light text-sm">
+                        Fill in your details and Erika, our founding member lead, will reach out personally to tell you more and answer any questions.
+                      </p>
+                    </div>
 
-                  {/* Message */}
-                  <div>
-                    <label className="block text-sm font-sans font-600 text-cream/80 mb-2">
-                      Tell Us About Yourself
-                    </label>
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      rows={3}
-                      className="w-full bg-black/50 border border-gold/30 text-cream px-4 py-3 font-light focus:outline-none focus:border-gold transition-colors resize-none"
-                      placeholder="What brings you to LX Club?"
-                    />
-                  </div>
+                    {/* Name */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        Full Name <span className="text-brass/50">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                        required
+                        className={inputClasses}
+                        placeholder="Your full name"
+                      />
+                    </div>
 
-                  {/* Submit Button */}
-                  <motion.button
-                    type="submit"
-                    disabled={isLoading}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full bg-gold text-black font-serif font-bold py-3 hover:bg-transparent hover:text-gold border border-gold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {isLoading ? 'Submitting...' : 'Reserve My Membership'}
-                  </motion.button>
+                    {/* Email */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        Email Address <span className="text-brass/50">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        className={inputClasses}
+                        placeholder="your@email.com"
+                      />
+                    </div>
 
-                  <p className="text-xs text-cream/60 font-light text-center">
-                    We'll contact you within 24 hours to confirm your founding membership.
-                  </p>
-                </form>
-              )}
-            </motion.div>
+                    {/* Phone */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        Phone Number <span className="text-ivory/20">(optional)</span>
+                      </label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        className={inputClasses}
+                        placeholder="+351 ..."
+                      />
+                    </div>
+
+                    {/* LinkedIn / Company */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        LinkedIn or Company <span className="text-ivory/20">(optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="linkedinCompany"
+                        value={formData.linkedinCompany}
+                        onChange={handleChange}
+                        className={inputClasses}
+                        placeholder="LinkedIn URL or company name"
+                      />
+                    </div>
+
+                    {/* How did you hear about us */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        How Did You Hear About Us? <span className="text-ivory/20">(optional)</span>
+                      </label>
+                      <select
+                        name="hearAboutUs"
+                        value={formData.hearAboutUs}
+                        onChange={handleChange}
+                        className={`${inputClasses} bg-charcoal-900`}
+                      >
+                        <option value="">Select an option</option>
+                        <option value="word-of-mouth">Word of mouth</option>
+                        <option value="social-media">Social media</option>
+                        <option value="search">Search engine</option>
+                        <option value="lx-launch">LX Launch</option>
+                        <option value="event">Event or networking</option>
+                        <option value="press">Press or media</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+
+                    {/* Tell us about yourself */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        Tell Us About Yourself <span className="text-ivory/20">(optional)</span>
+                      </label>
+                      <textarea
+                        name="aboutYourself"
+                        value={formData.aboutYourself}
+                        onChange={handleChange}
+                        rows={3}
+                        className={`${inputClasses} resize-none`}
+                        placeholder="What brings you to LX Club?"
+                      />
+                    </div>
+
+                    {/* Error */}
+                    {error && (
+                      <p className="text-red-400/80 text-sm font-sans font-light">
+                        {error}
+                      </p>
+                    )}
+
+                    {/* Submit */}
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="w-full py-4 text-[13px] font-sans font-medium tracking-wider uppercase bg-brass text-charcoal-900 hover:bg-brass-light transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isLoading ? 'Submitting...' : 'Register as Founding Member'}
+                    </button>
+
+                    <p className="text-ivory/20 font-sans font-light text-xs text-center">
+                      No payment required. We&apos;ll contact you to confirm your founding membership.
+                    </p>
+                  </form>
+                )}
+              </div>
+            </div>
           </motion.div>
         </motion.div>
       </div>
