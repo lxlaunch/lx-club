@@ -13,7 +13,7 @@ export default function Services() {
       tag: 'Available Now',
       partner: null,
       note: null,
-      cta: { label: 'Learn more', href: 'https://lx-accounting.com' },
+      cta: { label: 'Learn more', href: 'https://lx-accounting.com?from=lx-club' },
     },
     {
       title: 'Tax Advisory',
@@ -152,7 +152,7 @@ export default function Services() {
                       <a
                         href={service.cta.href}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener"
                         className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium tracking-[0.15em] text-brass/70 uppercase border border-brass/25 px-3 py-1.5 hover:text-brass hover:border-brass/50 transition-colors duration-300"
                       >
                         {service.cta.label} &rarr;
