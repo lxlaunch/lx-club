@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "lx-accounting",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /Users/schaye/Documents/Claude/Projects/lx-accounting && npm run dev -- -p 3001"],
+      "port": 3001
     }
   ]
 }

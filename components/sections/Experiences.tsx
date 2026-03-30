@@ -2,87 +2,49 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
+import { useState } from 'react'
 
 export default function Experiences() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [openIdx, setOpenIdx] = useState<number | null>(null)
 
   const experiences = [
     {
       title: 'The Bar & Lounge',
+      tag: 'Daily',
       description: 'Craft cocktails, rare spirits, and an expertly curated wine selection. Settle into deep sofas, catch up with a friend, or simply enjoy a moment of quiet with a perfectly mixed drink.',
-      icon: (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <path d="M8 4h16l-4 12H12L8 4z" />
-          <line x1="16" y1="16" x2="16" y2="26" />
-          <line x1="10" y1="26" x2="22" y2="26" />
-          <circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none" />
-        </svg>
-      ),
     },
     {
       title: 'Networking & Events',
+      tag: 'Monthly',
       description: 'Curated member gatherings, thought leadership forums, and social evenings throughout the year. Meet like-minded individuals in an environment designed for genuine connection.',
-      icon: (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <circle cx="16" cy="10" r="4" />
-          <circle cx="8" cy="14" r="3" />
-          <circle cx="24" cy="14" r="3" />
-          <path d="M10 26c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-        </svg>
-      ),
     },
     {
       title: 'Bookable Workspaces',
+      tag: 'On Demand',
       description: 'Private conference rooms and phone booths for meetings and calls. High-speed connectivity, professional setting, and instant booking through the LX Club app.',
-      icon: (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <rect x="4" y="8" width="24" height="16" rx="2" />
-          <line x1="4" y1="14" x2="28" y2="14" />
-          <circle cx="16" cy="21" r="1.5" />
-        </svg>
-      ),
     },
     {
       title: 'Art & Culture Programme',
+      tag: 'Quarterly',
       description: 'Curated gallery visits, private viewings, artist talks, and cultural excursions. Immerse yourself in Lisbon\'s vibrant creative scene through privileged access.',
-      icon: (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <rect x="6" y="4" width="20" height="24" rx="1" />
-          <rect x="10" y="8" width="12" height="9" rx="0.5" />
-          <line x1="10" y1="21" x2="22" y2="21" />
-          <line x1="10" y1="24" x2="18" y2="24" />
-        </svg>
-      ),
     },
     {
       title: 'Wine & Spirits Club',
+      tag: 'Monthly',
       description: 'Portuguese wine education, tasting evenings, and access to a curated cellar. Explore the depth of Iberian winemaking with fellow enthusiasts.',
-      icon: (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <path d="M10 4h12v8c0 4.4-2.7 8-6 8s-6-3.6-6-8V4z" />
-          <line x1="16" y1="20" x2="16" y2="26" />
-          <line x1="11" y1="26" x2="21" y2="26" />
-          <path d="M10 8h12" />
-        </svg>
-      ),
     },
     {
-      title: '24/7 Member Access',
-      description: 'Your sanctuary awaits whenever you need it. Early morning focus sessions, late-night inspiration, or a midday escape — the club is always open for members.',
-      icon: (
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <circle cx="16" cy="16" r="11" />
-          <polyline points="16 8 16 16 22 19" />
-        </svg>
-      ),
+      title: '7-Day Member Access',
+      tag: 'Always',
+      description: 'Your sanctuary awaits whenever you need it. Early morning focus sessions, late evenings at the bar, or a midday escape — the club is always open for members.',
     },
   ]
 
   return (
-    <section id="experiences" className="relative py-24 md:py-32 lg:py-40 bg-charcoal-900 overflow-hidden">
-      <div className="divider max-w-7xl mx-auto mb-24 md:mb-32" />
+    <section id="experiences" className="relative overflow-hidden bg-charcoal-900">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 md:py-32 lg:py-40">
         <motion.div
           ref={ref}
           initial={{ opacity: 0 }}
@@ -90,63 +52,97 @@ export default function Experiences() {
           transition={{ duration: 0.8 }}
         >
           {/* Header */}
-          <div className="grid lg:grid-cols-2 gap-8 mb-16 md:mb-20">
-            <div>
+          <div className="grid lg:grid-cols-12 gap-8 mb-16 lg:mb-20">
+            <div className="lg:col-span-5">
               <motion.span
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
+                className="label-sm text-copper"
               >
                 Experiences
               </motion.span>
-
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+                className="display-md font-serif text-ivory mt-5"
               >
                 Your Retreat,
                 <br />
-                <span className="italic text-brass/80">Your Way</span>
+                <em className="italic text-copper">Your Way.</em>
               </motion.h2>
             </div>
-
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-lg text-ivory/50 font-sans font-light leading-relaxed lg:pt-16"
+              className="lg:col-span-6 lg:col-start-7 lg:pt-10"
             >
-              Whether you&apos;re here for a quiet afternoon with a book, a spirited
-              evening at the bar, or a productive morning in a private meeting room —
-              every corner of LX Club is designed around how you want to spend your time.
-            </motion.p>
+              <p className="text-ivory/45 font-sans font-light text-base lg:text-lg leading-relaxed">
+                Whether you&rsquo;re here for a quiet afternoon with a book, a spirited
+                evening at the bar, or a productive morning in a private meeting room —
+                every corner of LX Club is designed around how you want to spend your time.
+              </p>
+            </motion.div>
           </div>
 
-          {/* Experiences grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-brass/10">
+          {/* Experiences — accordion list */}
+          <div>
             {experiences.map((exp, idx) => (
               <motion.div
                 key={exp.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + idx * 0.08 }}
-                className="bg-charcoal-900 p-8 md:p-10 group hover:bg-charcoal-800 transition-colors duration-500"
+                transition={{ duration: 0.5, delay: 0.3 + idx * 0.07 }}
+                className="border-t border-ivory/8"
               >
-                <div className="text-brass/50 group-hover:text-brass transition-colors duration-500 mb-6">
-                  {exp.icon}
-                </div>
-                <h3 className="text-lg font-serif text-ivory mb-3">
-                  {exp.title}
-                </h3>
-                <p className="text-ivory/40 font-sans font-light text-sm leading-relaxed">
-                  {exp.description}
-                </p>
+                <button
+                  className="w-full grid grid-cols-12 gap-4 lg:gap-8 items-center py-6 lg:py-7 group text-left"
+                  onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
+                >
+                  {/* Number */}
+                  <div className="col-span-1">
+                    <span className="font-serif text-xs text-copper/35">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  {/* Title */}
+                  <div className="col-span-8 lg:col-span-6">
+                    <span className={`font-serif text-lg lg:text-xl transition-colors duration-300 ${openIdx === idx ? 'text-copper' : 'text-ivory group-hover:text-copper'}`}>
+                      {exp.title}
+                    </span>
+                  </div>
+                  {/* Tag */}
+                  <div className="hidden lg:block lg:col-span-3">
+                    <span className="label-sm text-ivory/20" style={{fontSize: '10px'}}>{exp.tag}</span>
+                  </div>
+                  {/* Toggle indicator */}
+                  <div className="col-span-3 lg:col-span-2 flex justify-end">
+                    <span className={`text-copper/50 transition-transform duration-300 text-lg font-light ${openIdx === idx ? 'rotate-45' : ''}`}>
+                      +
+                    </span>
+                  </div>
+                </button>
+
+                {/* Description — expands */}
+                <motion.div
+                  initial={false}
+                  animate={{ height: openIdx === idx ? 'auto' : 0, opacity: openIdx === idx ? 1 : 0 }}
+                  transition={{ duration: 0.35, ease: 'easeInOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="pb-7 pl-[calc(100%/12+1rem)] lg:pl-[calc(100%/12+2rem)] pr-4 lg:pr-16">
+                    <p className="text-ivory/40 font-sans font-light text-sm lg:text-base leading-relaxed">
+                      {exp.description}
+                    </p>
+                  </div>
+                </motion.div>
               </motion.div>
             ))}
+            <div className="border-t border-ivory/8" />
           </div>
+
         </motion.div>
       </div>
     </section>

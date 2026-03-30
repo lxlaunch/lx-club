@@ -14,10 +14,10 @@ const config: Config = {
       colors: {
         charcoal: {
           DEFAULT: '#1a1a1a',
-          900: '#0f0f0f',
-          800: '#1a1a1a',
-          700: '#252525',
-          600: '#333333',
+          900: '#0A0806',
+          800: '#141210',
+          700: '#1E1C18',
+          600: '#2A2722',
         },
         ivory: {
           DEFAULT: '#f5f0e8',
@@ -25,6 +25,12 @@ const config: Config = {
           100: '#f5f0e8',
           200: '#ebe3d5',
           300: '#d9cdb8',
+        },
+        parchment: {
+          DEFAULT: '#EDE8DC',
+          dark: '#E0D9CB',
+          text: '#1C1A17',
+          muted: '#7A756E',
         },
         brass: {
           DEFAULT: '#B87333',
@@ -36,12 +42,16 @@ const config: Config = {
           light: '#d4915c',
           dark: '#8a5226',
         },
+        forest: {
+          DEFAULT: '#1A2E24',
+          light: '#243D30',
+          dark: '#111F18',
+        },
         stone: {
           DEFAULT: '#9a948a',
           light: '#b5afa5',
           dark: '#6e6a62',
         },
-        midnight: '#1c2333',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
