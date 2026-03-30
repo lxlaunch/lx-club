@@ -115,7 +115,7 @@ export default function Experiences() {
                   </div>
                   {/* Tag */}
                   <div className="hidden lg:block lg:col-span-3">
-                    <span className="label-sm text-ivory/20" style={{fontSize: '10px'}}>{exp.tag}</span>
+                    <span className="label-xs text-ivory/20">{exp.tag}</span>
                   </div>
                   {/* Toggle indicator */}
                   <div className="col-span-3 lg:col-span-2 flex justify-end">

@@ -15,10 +15,14 @@ export default function HomeClient() {
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
+    let scrolled = false
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
+      const nowScrolled = window.scrollY > 50
+      if (nowScrolled !== scrolled) {
+        scrolled = nowScrolled
+        setIsScrolled(nowScrolled)
+      }
     }
-
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])

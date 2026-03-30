@@ -90,18 +90,18 @@ export default function TheSpace() {
             <div className="absolute inset-0 bg-forest-dark">
               <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Artistic impression of the LX Club interior">
                 <defs>
-                  <linearGradient id="archGlow2" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <linearGradient id="archGlow" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stopColor="#B87333" stopOpacity="0.12" />
                     <stop offset="100%" stopColor="#B87333" stopOpacity="0.0" />
                   </linearGradient>
-                  <radialGradient id="warmLight2" cx="50%" cy="25%" r="45%">
+                  <radialGradient id="warmLight" cx="50%" cy="25%" r="45%">
                     <stop offset="0%" stopColor="#B87333" stopOpacity="0.07" />
                     <stop offset="100%" stopColor="#B87333" stopOpacity="0" />
                   </radialGradient>
                 </defs>
-                <rect width="100%" height="100%" fill="url(#warmLight2)" />
+                <rect width="100%" height="100%" fill="url(#warmLight)" />
                 <path d="M 400 500 L 400 220 Q 400 60 600 40 Q 800 60 800 220 L 800 500" fill="none" stroke="#B87333" strokeWidth="0.8" opacity="0.18" />
-                <path d="M 400 500 L 400 220 Q 400 60 600 40 Q 800 60 800 220 L 800 500" fill="url(#archGlow2)" />
+                <path d="M 400 500 L 400 220 Q 400 60 600 40 Q 800 60 800 220 L 800 500" fill="url(#archGlow)" />
                 <path d="M 100 500 L 100 270 Q 100 160 240 145 Q 390 160 390 270 L 390 500" fill="none" stroke="#B87333" strokeWidth="0.4" opacity="0.1" />
                 <path d="M 810 500 L 810 270 Q 810 160 960 145 Q 1100 160 1100 270 L 1100 500" fill="none" stroke="#B87333" strokeWidth="0.4" opacity="0.1" />
                 <circle cx="600" cy="130" r="45" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.12" />
@@ -133,7 +133,7 @@ export default function TheSpace() {
                   <h3 className="font-serif text-lg lg:text-xl text-ivory group-hover:text-copper transition-colors duration-300">
                     {space.title}
                   </h3>
-                  <span className="label-sm text-copper/40 mt-2 block" style={{fontSize: '10px'}}>
+                  <span className="label-xs text-copper/40 mt-2 block">
                     {space.accent}
                   </span>
                 </div>

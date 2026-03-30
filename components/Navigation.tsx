@@ -8,17 +8,17 @@ interface NavigationProps {
   isScrolled: boolean
 }
 
+const navItems = [
+  { label: 'The Vision', href: '#vision' },
+  { label: 'The Space', href: '#space' },
+  { label: 'Experiences', href: '#experiences' },
+  { label: 'Services', href: '#services' },
+  { label: 'Membership', href: '#membership' },
+  { label: 'Location', href: '#location' },
+]
+
 export default function Navigation({ isScrolled }: NavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-
-  const navItems = [
-    { label: 'The Vision', href: '#vision' },
-    { label: 'The Space', href: '#space' },
-    { label: 'Experiences', href: '#experiences' },
-    { label: 'Services', href: '#services' },
-    { label: 'Membership', href: '#membership' },
-    { label: 'Location', href: '#location' },
-  ]
 
   return (
     <>
@@ -36,11 +36,9 @@ export default function Navigation({ isScrolled }: NavigationProps) {
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
             <LXLogo size={36} color="#B87333" />
-            <div className="flex flex-col">
-              <span className="text-sm font-sans font-medium tracking-[0.3em] text-ivory/90 uppercase">
-                Club
-              </span>
-            </div>
+            <span className="text-sm font-sans font-medium tracking-[0.3em] text-ivory/90 uppercase">
+              Club
+            </span>
           </a>
 
           {/* Desktop Menu */}

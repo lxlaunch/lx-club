@@ -83,6 +83,7 @@ export default function Membership() {
   ]
 
   const inputClasses = 'w-full bg-transparent border-b border-ivory/15 text-ivory px-0 py-3 font-sans font-light text-sm focus:border-brass transition-colors duration-300 placeholder:text-ivory/20'
+  const optionStyle = { backgroundColor: '#141210', color: '#f5f0e8' }
 
   return (
     <section id="membership" className="relative py-24 md:py-32 lg:py-40 bg-charcoal-800 overflow-hidden">
@@ -299,17 +300,17 @@ export default function Membership() {
                         name="hearAboutUs"
                         value={formData.hearAboutUs}
                         onChange={handleChange}
-                        className={`${inputClasses}`}
-                        style={{ backgroundColor: '#141210', color: '#f5f0e8' }}
+                        className={inputClasses}
+                        style={optionStyle}
                       >
-                        <option value="" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Select an option</option>
-                        <option value="word-of-mouth" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Word of mouth</option>
-                        <option value="social-media" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Social media</option>
-                        <option value="search" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Search engine</option>
-                        <option value="lx-launch" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>LX Launch</option>
-                        <option value="event" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Event or networking</option>
-                        <option value="press" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Press or media</option>
-                        <option value="other" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Other</option>
+                        <option value="" style={optionStyle}>Select an option</option>
+                        <option value="word-of-mouth" style={optionStyle}>Word of mouth</option>
+                        <option value="social-media" style={optionStyle}>Social media</option>
+                        <option value="search" style={optionStyle}>Search engine</option>
+                        <option value="lx-launch" style={optionStyle}>LX Launch</option>
+                        <option value="event" style={optionStyle}>Event or networking</option>
+                        <option value="press" style={optionStyle}>Press or media</option>
+                        <option value="other" style={optionStyle}>Other</option>
                       </select>
                     </div>
 

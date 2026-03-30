@@ -33,8 +33,8 @@ const jsonLd = {
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: 38.7168,
-        longitude: -9.1435,
+        latitude: 38.7353,
+        longitude: -9.1427,
       },
       openingHours: 'Mo-Su',
       priceRange: '€€€',

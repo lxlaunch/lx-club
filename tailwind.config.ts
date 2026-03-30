@@ -13,18 +13,11 @@ const config: Config = {
       },
       colors: {
         charcoal: {
-          DEFAULT: '#1a1a1a',
           900: '#0A0806',
           800: '#141210',
-          700: '#1E1C18',
-          600: '#2A2722',
         },
         ivory: {
           DEFAULT: '#f5f0e8',
-          50: '#faf8f4',
-          100: '#f5f0e8',
-          200: '#ebe3d5',
-          300: '#d9cdb8',
         },
         parchment: {
           DEFAULT: '#EDE8DC',
@@ -47,33 +40,9 @@ const config: Config = {
           light: '#243D30',
           dark: '#111F18',
         },
-        stone: {
-          DEFAULT: '#9a948a',
-          light: '#b5afa5',
-          dark: '#6e6a62',
-        },
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.8s ease-out forwards',
-        'slide-up': 'slideUp 0.8s ease-out forwards',
-        'subtle-pulse': 'subtlePulse 4s ease-in-out infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(24px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        subtlePulse: {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.7' },
-        },
       },
     },
   },

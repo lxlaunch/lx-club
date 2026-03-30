@@ -55,12 +55,6 @@ select:focus {
   outline: none;
 }
 
-/* Thin copper rule */
-.divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184, 115, 51, 0.25), transparent);
-}
-
 /* Noise texture overlay */
 .noise-overlay {
   position: fixed;
@@ -92,7 +86,7 @@ select:focus {
   line-height: 1.2;
 }
 
-/* Section label — small tracked uppercase */
+/* Section labels — small tracked uppercase */
 .label-sm {
   font-size: 11px;
   font-family: var(--font-sans);
@@ -101,21 +95,18 @@ select:focus {
   text-transform: uppercase;
 }
 
-/* Parchment section text overrides */
+.label-xs {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Parchment section */
 .parchment-section {
   background-color: #EDE8DC;
   color: #1C1A17;
-}
-
-.parchment-section .text-muted {
-  color: #7A756E;
-}
-
-/* Thin rule */
-.rule {
-  height: 1px;
-  background-color: currentColor;
-  opacity: 0.12;
 }
 
 /* Hover underline grow */
