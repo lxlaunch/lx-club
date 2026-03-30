@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
 export default function TheSpace() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 })
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
 
   const spaces = [
     {
@@ -30,131 +30,123 @@ export default function TheSpace() {
   ]
 
   return (
-    <section id="space" className="relative py-24 md:py-32 lg:py-40 bg-atmosphere-warm overflow-hidden">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="space" className="relative overflow-hidden bg-forest">
+
+      {/* Subtle warm depth */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/2 w-[600px] h-[600px] -translate-x-1/2 bg-copper/[0.04] rounded-full blur-[150px]" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24 md:py-32 lg:py-40">
         <motion.div
           ref={ref}
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8 }}
         >
-          {/* Header */}
-          <div className="max-w-3xl">
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
-            >
-              The Space
-            </motion.span>
-
-            <motion.h2
+          {/* Header — full width, split */}
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-20 lg:mb-24">
+            <div className="lg:col-span-5">
+              <motion.span
+                initial={{ opacity: 0, y: 8 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="label-sm text-copper/70"
+              >
+                The Space
+              </motion.span>
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="display-md font-serif text-ivory mt-5 leading-[1.1]"
+              >
+                A Space to
+                <br />
+                <em className="italic text-copper">Call Your Own.</em>
+              </motion.h2>
+            </div>
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="lg:col-span-7 lg:pt-10"
             >
-              A Space to
-              <br />
-              <span className="italic text-brass/80">Call Your Own</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-lg text-ivory/50 font-sans font-light leading-relaxed mt-6"
-            >
-              An intimate, beautifully designed club in central Lisbon — somewhere between
-              a high-end lounge and a place you actually want to work. Come in to think,
-              to meet, to unwind, or simply to be somewhere that feels nothing like an office.
-            </motion.p>
+              <p className="text-ivory/45 font-sans font-light text-base lg:text-lg leading-relaxed">
+                An intimate, beautifully designed club in central Lisbon — somewhere between
+                a high-end lounge and a place you actually want to work. Come in to think,
+                to meet, to unwind, or simply to be somewhere that feels nothing like an office.
+              </p>
+            </motion.div>
           </div>
 
-          {/* Image placeholder — architectural atmosphere */}
+          {/* Architectural illustration */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-16 mb-20"
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 1.2, delay: 0.4 }}
+            className="relative w-full h-[280px] md:h-[420px] lg:h-[500px] overflow-hidden mb-20 lg:mb-24"
           >
-            <div className="relative w-full h-[300px] md:h-[500px] lg:h-[600px] overflow-hidden">
-              {/* Architectural atmosphere render */}
-              <div className="absolute inset-0 bg-gradient-to-br from-charcoal-700 via-charcoal-800 to-charcoal-900">
-                {/* Arch shapes */}
-                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Artistic impression of the LX Club interior featuring vaulted arches and warm ambient lighting">
-                  <defs>
-                    <linearGradient id="archGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#B87333" stopOpacity="0.15" />
-                      <stop offset="100%" stopColor="#B87333" stopOpacity="0.02" />
-                    </linearGradient>
-                    <radialGradient id="warmLight" cx="50%" cy="30%" r="50%">
-                      <stop offset="0%" stopColor="#B87333" stopOpacity="0.08" />
-                      <stop offset="100%" stopColor="#B87333" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-
-                  {/* Ambient light */}
-                  <rect width="100%" height="100%" fill="url(#warmLight)" />
-
-                  {/* Central arch */}
-                  <path d="M 400 600 L 400 250 Q 400 80 600 60 Q 800 80 800 250 L 800 600" fill="none" stroke="#B87333" strokeWidth="1" opacity="0.2" />
-                  <path d="M 400 600 L 400 250 Q 400 80 600 60 Q 800 80 800 250 L 800 600" fill="url(#archGlow)" />
-
-                  {/* Side arches */}
-                  <path d="M 100 600 L 100 300 Q 100 180 250 160 Q 400 180 400 300 L 400 600" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.12" />
-                  <path d="M 800 600 L 800 300 Q 800 180 950 160 Q 1100 180 1100 300 L 1100 600" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.12" />
-
-                  {/* Decorative rosette */}
-                  <circle cx="600" cy="160" r="50" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.15" />
-                  <circle cx="600" cy="160" r="35" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.1" />
-
-                  {/* Column details */}
-                  <line x1="400" y1="250" x2="400" y2="600" stroke="#B87333" strokeWidth="0.5" opacity="0.1" />
-                  <line x1="800" y1="250" x2="800" y2="600" stroke="#B87333" strokeWidth="0.5" opacity="0.1" />
-
-                  {/* Floor reflection */}
-                  <rect x="0" y="520" width="1200" height="80" fill="url(#archGlow)" opacity="0.3" />
-                </svg>
-
-                {/* Text overlay */}
-                <div className="absolute inset-0 flex items-end justify-start p-8 md:p-12">
-                  <div>
-                    <p className="text-brass/40 text-[11px] font-sans tracking-[0.3em] uppercase">
-                      Artist&apos;s Impression
-                    </p>
-                    <p className="text-ivory/30 text-sm font-sans font-light mt-1">
-                      Interior renders coming soon
-                    </p>
-                  </div>
-                </div>
+            <div className="absolute inset-0 bg-forest-dark">
+              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Artistic impression of the LX Club interior">
+                <defs>
+                  <linearGradient id="archGlow2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#B87333" stopOpacity="0.12" />
+                    <stop offset="100%" stopColor="#B87333" stopOpacity="0.0" />
+                  </linearGradient>
+                  <radialGradient id="warmLight2" cx="50%" cy="25%" r="45%">
+                    <stop offset="0%" stopColor="#B87333" stopOpacity="0.07" />
+                    <stop offset="100%" stopColor="#B87333" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#warmLight2)" />
+                <path d="M 400 500 L 400 220 Q 400 60 600 40 Q 800 60 800 220 L 800 500" fill="none" stroke="#B87333" strokeWidth="0.8" opacity="0.18" />
+                <path d="M 400 500 L 400 220 Q 400 60 600 40 Q 800 60 800 220 L 800 500" fill="url(#archGlow2)" />
+                <path d="M 100 500 L 100 270 Q 100 160 240 145 Q 390 160 390 270 L 390 500" fill="none" stroke="#B87333" strokeWidth="0.4" opacity="0.1" />
+                <path d="M 810 500 L 810 270 Q 810 160 960 145 Q 1100 160 1100 270 L 1100 500" fill="none" stroke="#B87333" strokeWidth="0.4" opacity="0.1" />
+                <circle cx="600" cy="130" r="45" fill="none" stroke="#B87333" strokeWidth="0.5" opacity="0.12" />
+                <circle cx="600" cy="130" r="28" fill="none" stroke="#B87333" strokeWidth="0.4" opacity="0.08" />
+                <line x1="0" y1="440" x2="1200" y2="440" stroke="#B87333" strokeWidth="0.3" opacity="0.1" />
+              </svg>
+              <div className="absolute bottom-6 left-8">
+                <p className="text-copper/30 text-[10px] font-sans tracking-[0.3em] uppercase">
+                  Artist&apos;s Impression · Interior renders coming soon
+                </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Space features */}
-          <div className="grid md:grid-cols-2 gap-px bg-brass/10">
+          {/* Space list — editorial, not cards */}
+          <div>
             {spaces.map((space, idx) => (
               <motion.div
                 key={space.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.5 + idx * 0.1 }}
-                className="bg-charcoal-800 p-8 md:p-10 lg:p-12 group hover:bg-charcoal-700 transition-colors duration-500"
+                className="grid grid-cols-12 gap-4 lg:gap-8 items-start py-8 lg:py-9 border-t border-ivory/8 group"
               >
-                <h3 className="text-xl font-serif text-ivory mb-3">
-                  {space.title}
-                </h3>
-                <p className="text-ivory/50 font-sans font-light text-sm leading-relaxed mb-4">
-                  {space.description}
-                </p>
-                <span className="text-brass/50 text-[11px] font-sans tracking-wider uppercase">
-                  {space.accent}
-                </span>
+                <div className="col-span-1 pt-1">
+                  <span className="font-serif text-xs text-copper/40">{String(idx + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="col-span-11 lg:col-span-4">
+                  <h3 className="font-serif text-lg lg:text-xl text-ivory group-hover:text-copper transition-colors duration-300">
+                    {space.title}
+                  </h3>
+                  <span className="label-sm text-copper/40 mt-2 block" style={{fontSize: '10px'}}>
+                    {space.accent}
+                  </span>
+                </div>
+                <div className="col-span-12 lg:col-span-7 lg:pl-4">
+                  <p className="text-ivory/40 font-sans font-light text-sm lg:text-base leading-relaxed">
+                    {space.description}
+                  </p>
+                </div>
               </motion.div>
             ))}
+            <div className="border-t border-ivory/8" />
           </div>
+
         </motion.div>
       </div>
     </section>

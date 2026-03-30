@@ -66,7 +66,7 @@ export default function Services() {
   ]
 
   return (
-    <section id="services" className="relative py-24 md:py-32 lg:py-40 bg-atmosphere-warm overflow-hidden">
+    <section id="services" className="relative py-24 md:py-32 lg:py-40 overflow-hidden parchment-section">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -75,67 +75,69 @@ export default function Services() {
           transition={{ duration: 0.8 }}
         >
           {/* Header */}
-          <div className="max-w-3xl mb-16 md:mb-20">
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
-            >
-              Member Services
-            </motion.span>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
-            >
-              Beyond the Club,
-              <br />
-              <span className="italic text-brass/80">At Your Service</span>
-            </motion.h2>
-
-            <motion.p
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-16 md:mb-20">
+            <div className="lg:col-span-5">
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="label-sm text-copper"
+              >
+                Member Services
+              </motion.span>
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="display-md font-serif text-parchment-text mt-5"
+              >
+                Beyond the Club,
+                <br />
+                <em className="italic text-copper">At Your Service.</em>
+              </motion.h2>
+            </div>
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-lg text-ivory/50 font-sans font-light leading-relaxed mt-6"
+              className="lg:col-span-6 lg:col-start-7 lg:pt-10"
             >
-              For the globally-minded professional making Lisbon home, we&apos;ve curated
-              partnerships with the finest service providers. From accounting to wellness,
-              we handle the complexities so you can focus on what matters.
-            </motion.p>
+              <p className="text-parchment-muted font-sans font-light text-base lg:text-lg leading-relaxed">
+                For the globally-minded professional making Lisbon home, we&apos;ve curated
+                partnerships with the finest service providers. From accounting to wellness,
+                we handle the complexities so you can focus on what matters.
+              </p>
+            </motion.div>
           </div>
 
-          {/* Services list — editorial style */}
-          <div className="space-y-0">
+          {/* Services list — editorial style on parchment */}
+          <div>
             {services.map((service, idx) => (
               <motion.div
                 key={service.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.3 + idx * 0.08 }}
-                className="group border-t border-brass/10 py-8 md:py-10 hover:bg-charcoal-700/30 transition-colors duration-500 px-0 md:px-6 cursor-default"
+                className="group border-t border-parchment-text/10 py-8 md:py-10 cursor-default"
               >
                 <div className="grid md:grid-cols-12 gap-4 md:gap-8 items-start">
                   {/* Title + tag */}
                   <div className="md:col-span-4">
-                    <h3 className="text-xl font-serif text-ivory group-hover:text-brass transition-colors duration-500">
+                    <h3 className="text-xl font-serif text-parchment-text group-hover:text-copper transition-colors duration-400">
                       {service.title}
                     </h3>
-                    <span className="inline-block mt-2 text-[10px] font-sans font-medium tracking-[0.2em] text-brass/50 uppercase border border-brass/20 px-3 py-1">
+                    <span className="inline-block mt-2 text-[10px] font-sans font-medium tracking-[0.2em] text-copper/60 uppercase border border-copper/20 px-3 py-1">
                       {service.tag}
                     </span>
                   </div>
 
                   {/* Description */}
                   <div className="md:col-span-6">
-                    <p className="text-ivory/40 font-sans font-light text-sm leading-relaxed">
+                    <p className="text-parchment-muted font-sans font-light text-sm leading-relaxed">
                       {service.description}
                     </p>
                     {service.note && (
-                      <p className="mt-3 text-[11px] font-sans text-brass/40 italic leading-relaxed border-l border-brass/20 pl-3">
+                      <p className="mt-3 text-[11px] font-sans text-copper/50 italic leading-relaxed border-l border-copper/20 pl-3">
                         {service.note}
                       </p>
                     )}
@@ -144,7 +146,7 @@ export default function Services() {
                   {/* Partner / CTA */}
                   <div className="md:col-span-2 md:text-right flex md:flex-col md:items-end gap-3">
                     {service.partner && (
-                      <span className="text-[11px] font-sans text-ivory/25 leading-snug block">
+                      <span className="text-[11px] font-sans text-parchment-muted/60 leading-snug block">
                         {service.partner}
                       </span>
                     )}
@@ -153,7 +155,7 @@ export default function Services() {
                         href={service.cta.href}
                         target="_blank"
                         rel="noopener"
-                        className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium tracking-[0.15em] text-brass/70 uppercase border border-brass/25 px-3 py-1.5 hover:text-brass hover:border-brass/50 transition-colors duration-300"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium tracking-[0.15em] text-copper uppercase border border-copper/30 px-3 py-1.5 hover:bg-copper hover:text-charcoal-900 transition-all duration-300"
                       >
                         {service.cta.label} &rarr;
                       </a>
@@ -162,8 +164,7 @@ export default function Services() {
                 </div>
               </motion.div>
             ))}
-            {/* Bottom border */}
-            <div className="border-t border-brass/10" />
+            <div className="border-t border-parchment-text/10" />
           </div>
 
           {/* Enquiry note */}
@@ -173,12 +174,12 @@ export default function Services() {
             transition={{ duration: 0.6, delay: 0.8 }}
             className="mt-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
           >
-            <p className="text-ivory/30 font-sans font-light text-sm">
-              All services are available exclusively to LX Club members. Interested in learning more?
+            <p className="text-parchment-muted font-sans font-light text-sm">
+              All services are available exclusively to LX Club members.
             </p>
             <a
               href="#membership"
-              className="text-brass text-sm font-sans font-medium tracking-wider hover:text-brass-light transition-colors shrink-0"
+              className="text-copper text-sm font-sans font-medium tracking-wider hover:text-copper-dark transition-colors shrink-0 underline-grow"
             >
               Register your interest &rarr;
             </a>

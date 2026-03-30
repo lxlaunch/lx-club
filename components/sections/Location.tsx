@@ -7,7 +7,7 @@ export default function Location() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 })
 
   return (
-    <section id="location" className="relative py-24 md:py-32 lg:py-40 bg-atmosphere-warm overflow-hidden">
+    <section id="location" className="relative pt-12 pb-24 md:pb-32 lg:pb-40 bg-charcoal-900 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -22,7 +22,7 @@ export default function Location() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
+                className="label-sm text-copper"
               >
                 Location
               </motion.span>
@@ -31,11 +31,11 @@ export default function Location() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+                className="display-md font-serif text-ivory mt-5"
               >
                 The Heart
                 <br />
-                <span className="italic text-brass/80">of Lisbon</span>
+                <em className="italic text-copper">of Lisbon.</em>
               </motion.h2>
             </div>
 
@@ -63,7 +63,7 @@ export default function Location() {
             <div className="lg:col-span-2 relative h-[400px] lg:h-[500px] bg-charcoal-800">
               <iframe
                 title="LX Club location map — central Lisbon near Saldanha metro station"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1554.5!2d-9.1435!3d38.7168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19347d8a50f4f5%3A0x0!2sLisbon%2C+Portugal!5e0!3m2!1sen!2spt!4v1"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1200!2d-9.1427!3d38.7353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2spt!4v1"
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: 'grayscale(1) contrast(1.1) brightness(0.7)' }}

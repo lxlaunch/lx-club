@@ -82,11 +82,9 @@ export default function Membership() {
   const inputClasses = 'w-full bg-transparent border-b border-ivory/15 text-ivory px-0 py-3 font-sans font-light text-sm focus:border-brass transition-colors duration-300 placeholder:text-ivory/20'
 
   return (
-    <section id="membership" className="relative py-24 md:py-32 lg:py-40 bg-charcoal-900 overflow-hidden">
-      <div className="divider max-w-7xl mx-auto mb-24 md:mb-32" />
-
+    <section id="membership" className="relative py-24 md:py-32 lg:py-40 bg-charcoal-800 overflow-hidden">
       {/* Atmospheric background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brass/[0.02] rounded-full blur-[150px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-copper/[0.025] rounded-full blur-[180px]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <motion.div
@@ -101,7 +99,7 @@ export default function Membership() {
               initial={{ opacity: 0, y: 10 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass uppercase"
+              className="label-sm text-copper"
             >
               Founding Membership
             </motion.span>
@@ -110,18 +108,18 @@ export default function Membership() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal text-ivory mt-6 leading-[1.15]"
+              className="display-md font-serif text-ivory mt-5"
             >
               Be Among
               <br />
-              <span className="italic text-brass/80">The First</span>
+              <em className="italic text-copper">The First.</em>
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-lg text-ivory/50 font-sans font-light leading-relaxed mt-6"
+              className="text-lg text-ivory/45 font-sans font-light leading-relaxed mt-6"
             >
               Founding members who commit before our Autumn 2026 opening receive an
               exclusive lifetime rate — 50% off our standard membership. This rate
@@ -298,16 +296,17 @@ export default function Membership() {
                         name="hearAboutUs"
                         value={formData.hearAboutUs}
                         onChange={handleChange}
-                        className={`${inputClasses} bg-charcoal-900`}
+                        className={`${inputClasses}`}
+                        style={{ backgroundColor: '#141210', color: '#f5f0e8' }}
                       >
-                        <option value="">Select an option</option>
-                        <option value="word-of-mouth">Word of mouth</option>
-                        <option value="social-media">Social media</option>
-                        <option value="search">Search engine</option>
-                        <option value="lx-launch">LX Launch</option>
-                        <option value="event">Event or networking</option>
-                        <option value="press">Press or media</option>
-                        <option value="other">Other</option>
+                        <option value="" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Select an option</option>
+                        <option value="word-of-mouth" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Word of mouth</option>
+                        <option value="social-media" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Social media</option>
+                        <option value="search" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Search engine</option>
+                        <option value="lx-launch" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>LX Launch</option>
+                        <option value="event" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Event or networking</option>
+                        <option value="press" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Press or media</option>
+                        <option value="other" style={{ backgroundColor: '#141210', color: '#f5f0e8' }}>Other</option>
                       </select>
                     </div>
 

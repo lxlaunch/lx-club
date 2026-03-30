@@ -10,7 +10,26 @@
       "Bash(npx next:*)",
       "Bash(python create_moodboard.py)",
       "Bash(python3 create_moodboard.py)",
-      "Bash(pip3 install:*)"
+      "Bash(pip3 install:*)",
+      "WebSearch",
+      "WebFetch(domain:taxbordr.com)",
+      "WebFetch(domain:bordr.com)",
+      "WebFetch(domain:www.fresh-portugal.com)",
+      "WebFetch(domain:www.hkconsulting.pt)",
+      "WebFetch(domain:www.inlis.pt)",
+      "WebFetch(domain:portugaltaxes.pt)",
+      "WebFetch(domain:www.elevateaccounting.pt)",
+      "Read(//Users/schaye/Documents/Claude/Projects/**)",
+      "Bash(npx create-next-app@latest lx-accounting --typescript --tailwind --eslint --app --src-dir=false --import-alias=\"@/*\" --no-turbopack)",
+      "Bash(yes \"no\")",
+      "Bash(npm run:*)",
+      "Bash(xargs kill:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
     ]
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true
   }
 }
