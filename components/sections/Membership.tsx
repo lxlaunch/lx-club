@@ -36,13 +36,13 @@ export default function Membership() {
 
     try {
       const body = new URLSearchParams({
-        'entry.1922272491': formData.fullName,
-        'entry.2125826532': formData.email,
-        'entry.77207636': formData.phone,
-        'entry.91786745': formData.linkedinCompany,
-        'entry.2076854839': formData.hearAboutUs,
-        'entry.243293398': formData.aboutYourself,
-        'entry.1275712093': formData.referredBy,
+        'entry.2057666064': formData.fullName,
+        'entry.1068883445': formData.email,
+        'entry.1049713514': formData.phone,
+        'entry.1879591933': formData.linkedinCompany,
+        'entry.1804246755': formData.hearAboutUs,
+        'entry.1663857945': formData.aboutYourself,
+        'entry.1429724216': formData.referredBy,
       })
 
       // Google Forms doesn't support CORS, so we use no-cors mode.
