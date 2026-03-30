@@ -61,7 +61,7 @@ export default function Navigation({ isScrolled }: NavigationProps) {
             href="#membership"
             className="hidden lg:block px-7 py-2.5 text-[13px] font-sans font-medium tracking-wider uppercase border border-brass/40 text-brass hover:bg-brass hover:text-charcoal-900 transition-all duration-500"
           >
-            Register Interest
+            Apply Now
           </a>
 
           {/* Mobile Menu Button */}
@@ -121,7 +121,7 @@ export default function Navigation({ isScrolled }: NavigationProps) {
                 className="mt-4 px-10 py-3 text-sm font-sans font-medium tracking-wider uppercase border border-brass/40 text-brass hover:bg-brass hover:text-charcoal-900 transition-all duration-500"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Register Interest
+                Apply Now
               </motion.a>
             </nav>
           </motion.div>

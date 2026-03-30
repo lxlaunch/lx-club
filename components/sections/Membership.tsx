@@ -14,6 +14,7 @@ export default function Membership() {
     linkedinCompany: '',
     hearAboutUs: '',
     aboutYourself: '',
+    referredBy: '',
   })
 
   const [submitted, setSubmitted] = useState(false)
@@ -41,6 +42,7 @@ export default function Membership() {
         'entry.91786745': formData.linkedinCompany,
         'entry.2076854839': formData.hearAboutUs,
         'entry.243293398': formData.aboutYourself,
+        'entry.1275712093': formData.referredBy,
       })
 
       // Google Forms doesn't support CORS, so we use no-cors mode.
@@ -60,6 +62,7 @@ export default function Membership() {
         linkedinCompany: '',
         hearAboutUs: '',
         aboutYourself: '',
+        referredBy: '',
       })
     } catch {
       setError('Something went wrong. Please try again or email us at hello@lx-club.com')
@@ -110,9 +113,9 @@ export default function Membership() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="display-md font-serif text-ivory mt-5"
             >
-              Be Among
+              Apply to Join
               <br />
-              <em className="italic text-copper">The First.</em>
+              <em className="italic text-copper">The Founding Few.</em>
             </motion.h2>
 
             <motion.p
@@ -121,9 +124,9 @@ export default function Membership() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-lg text-ivory/45 font-sans font-light leading-relaxed mt-6"
             >
-              Founding members who commit before our Autumn 2026 opening receive an
-              exclusive lifetime rate — 50% off our standard membership. This rate
-              is locked for life and will never increase.
+              LX Club is an application-only membership. Founding members who are
+              accepted before our Autumn 2026 opening receive an exclusive lifetime
+              rate — locked for life and never to increase.
             </motion.p>
           </div>
 
@@ -199,13 +202,13 @@ export default function Membership() {
                       </svg>
                     </div>
                     <h4 className="text-2xl font-serif text-ivory mb-3">
-                      Registration Received
+                      Application Received
                     </h4>
                     <p className="text-ivory/40 font-sans font-light text-sm mb-2">
-                      Thank you for your interest in LX Club.
+                      Thank you for applying to LX Club.
                     </p>
                     <p className="text-ivory/40 font-sans font-light text-sm mb-8">
-                      Erika will be in touch personally to tell you more and answer any questions.
+                      Erika will be in touch personally to discuss your application.
                     </p>
                     <button
                       onClick={() => setSubmitted(false)}
@@ -218,10 +221,10 @@ export default function Membership() {
                   <form onSubmit={handleSubmit} className="space-y-8">
                     <div>
                       <h3 className="text-xl font-serif text-ivory mb-2">
-                        Register Your Interest
+                        Apply for Founding Membership
                       </h3>
                       <p className="text-ivory/30 font-sans font-light text-sm">
-                        Fill in your details and Erika, our founding member lead, will reach out personally to tell you more and answer any questions.
+                        Submit your application and Erika, our founding member lead, will be in touch personally to discuss your membership.
                       </p>
                     </div>
 
@@ -325,6 +328,21 @@ export default function Membership() {
                       />
                     </div>
 
+                    {/* Referred By */}
+                    <div>
+                      <label className="block text-[11px] font-sans font-medium tracking-wider text-ivory/40 uppercase mb-1">
+                        Referred By <span className="text-ivory/20">(optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="referredBy"
+                        value={formData.referredBy}
+                        onChange={handleChange}
+                        className={inputClasses}
+                        placeholder="Name of the member who referred you"
+                      />
+                    </div>
+
                     {/* Error */}
                     {error && (
                       <p className="text-red-400/80 text-sm font-sans font-light">
@@ -338,11 +356,11 @@ export default function Membership() {
                       disabled={isLoading}
                       className="w-full py-4 text-[13px] font-sans font-medium tracking-wider uppercase bg-copper text-charcoal-900 hover:bg-copper-light transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {isLoading ? 'Submitting...' : 'Register as Founding Member'}
+                      {isLoading ? 'Submitting...' : 'Submit Application'}
                     </button>
 
                     <p className="text-ivory/20 font-sans font-light text-xs text-center">
-                      No payment required. We&apos;ll contact you to confirm your founding membership.
+                      No payment required. Applications are reviewed personally by our team.
                     </p>
                   </form>
                 )}
