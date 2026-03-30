@@ -97,7 +97,7 @@ export default function Hero() {
                     href="#membership"
                     className="inline-block px-8 py-3.5 text-[12px] font-sans font-medium tracking-[0.15em] uppercase bg-copper text-charcoal-900 hover:bg-copper-light transition-colors duration-300"
                   >
-                    Become a Founding Member
+                    Apply for Founding Membership
                   </a>
                   <a
                     href="#vision"
@@ -106,6 +106,10 @@ export default function Hero() {
                     Discover More
                   </a>
                 </div>
+
+                <p className="text-ivory/30 font-sans font-light text-xs leading-relaxed mt-4">
+                  Membership by application. Founding members by invitation.
+                </p>
               </div>
             </motion.div>
 

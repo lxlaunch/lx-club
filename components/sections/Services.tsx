@@ -181,7 +181,7 @@ export default function Services() {
               href="#membership"
               className="text-copper text-sm font-sans font-medium tracking-wider hover:text-copper-dark transition-colors shrink-0 underline-grow"
             >
-              Register your interest &rarr;
+              Apply for membership &rarr;
             </a>
           </motion.div>
         </motion.div>
