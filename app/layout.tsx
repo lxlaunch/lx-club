@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | LX Club',
   },
   description:
-    'LX Club is an exclusive private members club in the heart of Lisbon for expats and globally-minded professionals. Premium coworking, curated events, concierge services, and a founding membership starting at €2,000/year. Opening Autumn 2026.',
+    'LX Club is an exclusive private members club in the heart of Lisbon for expats and globally-minded professionals. Premium coworking, curated events, and concierge services. Founding memberships by application. Opening Autumn 2026.',
   keywords: [
     'private members club lisbon',
     'expat club portugal',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'LX Club — Premium Private Members Club in Lisbon',
     description:
-      'An intimate private members club in central Lisbon for expats and globally-minded professionals. Premium coworking, curated events, and bespoke concierge services. Founding memberships now open — €2,000/year locked for life. Opening Autumn 2026.',
+      'An intimate private members club in central Lisbon for expats and globally-minded professionals. Premium coworking, curated events, and bespoke concierge services. Founding memberships now open by application. Opening Autumn 2026.',
     url: 'https://lx-club.com',
     siteName: 'LX Club',
     locale: 'en_US',

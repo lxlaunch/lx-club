@@ -72,7 +72,6 @@ export default function Membership() {
   }
 
   const benefits = [
-    'Lifetime founding rate — locked at €2,000/year',
     'Bespoke founding member card',
     'Unlimited club access from day one',
     'Priority booking for meeting rooms & events',
@@ -126,8 +125,8 @@ export default function Membership() {
               className="text-lg text-ivory/45 font-sans font-light leading-relaxed mt-6"
             >
               LX Club is an application-only membership. Founding members who are
-              accepted before our Autumn 2026 opening receive an exclusive lifetime
-              rate — locked for life and never to increase.
+              accepted before our Autumn 2026 opening receive exclusive benefits
+              not available to future members.
             </motion.p>
           </div>
 
@@ -140,24 +139,6 @@ export default function Membership() {
           >
             {/* Left: Benefits */}
             <div className="lg:col-span-2 space-y-10">
-              {/* Pricing */}
-              <div className="border border-brass/15 p-8 md:p-10">
-                <p className="text-[11px] font-sans font-medium tracking-[0.3em] text-brass/50 uppercase mb-4">
-                  Founding Member Rate
-                </p>
-                <div className="flex items-baseline gap-3">
-                  <span className="text-4xl md:text-5xl font-serif text-brass">
-                    &euro;2,000
-                  </span>
-                  <span className="text-ivory/30 font-sans font-light line-through">
-                    &euro;4,000
-                  </span>
-                </div>
-                <p className="text-ivory/30 text-sm font-sans font-light mt-2">
-                  Per year, locked for life
-                </p>
-              </div>
-
               {/* Benefits list */}
               <div>
                 <h3 className="text-sm font-sans font-medium tracking-wider text-ivory/50 uppercase mb-6">
@@ -177,14 +158,6 @@ export default function Membership() {
                     </div>
                   ))}
                 </div>
-              </div>
-
-              {/* Standard membership note */}
-              <div className="border-t border-brass/10 pt-6">
-                <p className="text-ivory/25 font-sans font-light text-xs leading-relaxed">
-                  Standard membership from Autumn 2026 will be &euro;4,000 per year.
-                  Founding member pricing is available for a limited time only.
-                </p>
               </div>
             </div>
 

@@ -56,7 +56,7 @@ const jsonLd = {
       url: 'https://lx-club.com',
       name: 'LX Club — Premium Private Members Club in Lisbon, Portugal',
       description:
-        'Join LX Club, an exclusive private members club in central Lisbon. Premium coworking, curated events, and concierge services for expats. Founding memberships from €2,000/year.',
+        'Join LX Club, an exclusive private members club in central Lisbon. Premium coworking, curated events, and concierge services for expats. Founding memberships by application.',
       isPartOf: {
         '@id': 'https://lx-club.com/#website',
       },
@@ -68,10 +68,7 @@ const jsonLd = {
       '@type': 'Offer',
       name: 'LX Club Founding Membership',
       description:
-        'Founding membership at LX Club with lifetime rate of €2,000/year (50% off standard rate). Includes unlimited club access, concierge services, guest privileges, and priority event booking.',
-      price: '2000',
-      priceCurrency: 'EUR',
-      priceValidUntil: '2026-09-30',
+        'Founding membership at LX Club. Includes unlimited club access, concierge services, guest privileges, and priority event booking.',
       availability: 'https://schema.org/PreOrder',
       url: 'https://lx-club.com/#membership',
     },
